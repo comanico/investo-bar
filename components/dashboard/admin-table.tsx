@@ -238,7 +238,7 @@ export function AdminTable({ initial }: { initial?: MenuItem[] }) {
             variant="destructive"
             className="rounded-full p-8 px-30 cursor-pointer"
             onClick={handleSubmit}
-            disabled={submitting}
+            disabled={submitting || isToastActive}
           >
             {submitting ? "Sending…" : "Submit"}
           </Button>
