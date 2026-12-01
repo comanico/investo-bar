@@ -27,9 +27,9 @@ export function HeatmenuCard({ item, layout = "tile", showBuy, onBuy }: Props) {
 
   if (layout === "row") {
     const shell = isUp
-      ? "border-red-400/30 bg-gradient-to-br from-[#DC143C]/70 to-[#FF4500]/50"
+      ? "border-emerald-400/30 bg-gradient-to-br from-[#2E8B57]/70 to-[#3CB371]/50"
       : isDown
-        ? "border-emerald-400/30 bg-gradient-to-br from-[#2E8B57]/70 to-[#3CB371]/50"
+        ? "border-red-400/30 bg-gradient-to-br from-[#DC143C]/70 to-[#FF4500]/50"
         : "border-white/10 bg-white/5";
 
     return (
@@ -74,8 +74,8 @@ export function HeatmenuCard({ item, layout = "tile", showBuy, onBuy }: Props) {
           <div
             className={cn(
               "mt-0.5 flex items-center gap-0.5 text-xs font-medium",
-              isUp && "text-yellow-300",
-              isDown && "text-yellow-200",
+              isUp && "text-[#b6f5c8]",
+              isDown && "text-red-200",
               !isUp && !isDown && "text-white/60",
             )}
           >
@@ -109,9 +109,9 @@ export function HeatmenuCard({ item, layout = "tile", showBuy, onBuy }: Props) {
         "border border-white/10 bg-white/5 p-4 backdrop-blur-xl",
         "transition-all duration-500",
         isUp &&
-          "border-red-400/30 bg-gradient-to-br from-[#DC143C]/70 to-[#FF4500]/50 shadow-[0_0_28px_rgba(255,69,0,0.45)]",
-        isDown &&
           "border-emerald-400/30 bg-gradient-to-br from-[#2E8B57]/70 to-[#3CB371]/50 shadow-[0_0_28px_rgba(60,179,113,0.45)]",
+        isDown &&
+          "border-red-400/30 bg-gradient-to-br from-[#DC143C]/70 to-[#FF4500]/50 shadow-[0_0_28px_rgba(255,69,0,0.45)]",
       )}
     >
       <div className="flex min-h-0 flex-1 items-center justify-center pt-2">
@@ -152,8 +152,8 @@ export function HeatmenuCard({ item, layout = "tile", showBuy, onBuy }: Props) {
         <div
           className={cn(
             "flex items-center justify-center gap-1 text-xs font-medium",
-            isUp && "text-yellow-300",
-            isDown && "text-yellow-200",
+            isUp && "text-[#b6f5c8]",
+            isDown && "text-red-200",
             !isUp && !isDown && "text-white/60",
           )}
         >

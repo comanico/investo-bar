@@ -10,6 +10,7 @@ import { HeatmenuCard } from "./heatmenu-card";
 import { HeatmenuListing } from "./heatmenu-listing";
 import { HeatmenuOrderRegistry } from "./heatmenu-registry";
 import { TicketScreen } from "@/components/ticket/ticket-screen";
+import { GuideModal } from "@/components/guide/guide-modal";
 import { visibleSeries } from "@/lib/visible-series";
 
 type OpenTicket = {
@@ -34,6 +35,7 @@ export function HeatmenuApp({ placement }: Props = {}) {
   const [shown, setShown] = useState<OpenTicket | null>(ticket);
   const [listings, setListings] = useState<MenuListing[]>([]);
   const [stale, setStale] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const shownTimeRef = useRef<string | null>(null);
   const lastFetchedMinuteRef = useRef<number | null>(null);
   const allowApplyRef = useRef(true);
@@ -409,7 +411,30 @@ export function HeatmenuApp({ placement }: Props = {}) {
           title="Investo Bar Menu"
           subtitle={placement?.label}
           href={placement ? `/t/${placement.token}/portfolio` : undefined}
+          showGuide={showBuy}
+          onGuide={() => setGuideOpen(true)}
         />
+        <GuideModal
+          open={guideOpen}
+          title="Menu Guide"
+          onClose={() => setGuideOpen(false)}
+        >
+          <ul className="list-disc space-y-3 pl-5">
+            <li>You can buy from the bar, or from another table.</li>
+            <li>Drinks listed by another table are the yellow cards.</li>
+            <li>
+              Green cards went up in price. Red cards went down. Same as
+              portfolio performance.
+            </li>
+            <li>
+              Buy from the bar: submit the order. The barman confirms it
+              through payment.
+            </li>
+            <li>
+              Buy from another table: meet that table at the bar to exchange.
+            </li>
+          </ul>
+        </GuideModal>
         {isMobile ? (
           <main className="w-full flex-1 space-y-3 px-4 pb-10">
             {listings.map((listing) => (

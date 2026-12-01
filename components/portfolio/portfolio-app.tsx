@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { Book, Position } from "@/lib/types";
 import Counter from "@/components/ui/counter";
 import { TicketScreen } from "@/components/ticket/ticket-screen";
+import { GuideModal } from "@/components/guide/guide-modal";
 import { getPricePlaces, getDiffPlaces } from "@/actions/getPlaces";
 
 type OpenTicket = {
@@ -33,6 +34,7 @@ export function PortfolioApp({
   const [ticket, setTicket] = useState<OpenTicket | null>(null);
   const [sellQty, setSellQty] = useState<Record<string, number>>({});
   const [sellIntent, setSellIntent] = useState<Position | null>(null);
+  const [guideOpen, setGuideOpen] = useState(false);
   const hadTicket = useRef(false);
 
   const loadBook = useCallback(async () => {
@@ -236,6 +238,47 @@ export function PortfolioApp({
         />
         <h1 className="text-3xl font-extrabold">{label}</h1>
         <p className="mt-1 text-sm text-white/50">Portfolio</p>
+        <button
+          type="button"
+          onClick={() => setGuideOpen(true)}
+          className="mt-3 w-fit rounded-full border border-white/20 bg-white/15 px-4 py-1.5 text-sm font-semibold text-white backdrop-blur-xl"
+        >
+          Portfolio Guide
+        </button>
+        <GuideModal
+          open={guideOpen}
+          title="Portfolio Guide"
+          onClose={() => setGuideOpen(false)}
+        >
+          <ul className="list-disc space-y-3 pl-5">
+            <li>
+              Sell lets you drink a holding, or list it for another table.
+            </li>
+            <li>
+              Drink: the bar brings it to your table. You already paid when you
+              bought it into the portfolio, so you do not pay again. The holding
+              leaves your book.
+            </li>
+            <li>
+              Sell to another table: it appears as a yellow card. Meet the buyer
+              at the bar.
+            </li>
+            <li>
+              Cost is what you paid for drinks still open, plus what you paid
+              for drinks already closed.
+            </li>
+            <li>
+              Holdings is the current market value of drinks you still have.
+            </li>
+            <li>
+              Cash is what you already received from drinks you sold or drank.
+            </li>
+            <li>
+              The percentage is (holdings + cash − cost) / cost. Green is up,
+              red is down.
+            </li>
+          </ul>
+        </GuideModal>
 
         <p
           className={cn(

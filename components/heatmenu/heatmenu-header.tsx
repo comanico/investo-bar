@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ChevronRight } from "lucide-react";
 import Timer from "../ui/timer";
 import { getNextTargetTime } from "@/actions/getNextTargetTime";
 import Link from "next/link";
@@ -9,9 +10,17 @@ type Props = {
   title: string;
   subtitle?: string;
   href?: string;
+  showGuide?: boolean;
+  onGuide?: () => void;
 };
 
-export function HeatmenuHeader({ title, subtitle, href }: Props) {
+export function HeatmenuHeader({
+  title,
+  subtitle,
+  href,
+  showGuide,
+  onGuide,
+}: Props) {
   const [minutes, setMinutes] = useState(15);
   const [seconds, setSeconds] = useState(0);
 
@@ -55,17 +64,27 @@ export function HeatmenuHeader({ title, subtitle, href }: Props) {
           href ? (
             <Link
               href={href}
-              className="mb-4 w-fit rounded-full border border-white/20 bg-white/15 px-4 py-1.5 text-center text-sm font-semibold text-white backdrop-blur-xl"
+              className="mb-4 inline-flex w-fit items-center gap-1 rounded-full border border-white/20 bg-white/15 px-4 py-1.5 text-center text-sm font-semibold text-white backdrop-blur-xl"
             >
               {subtitle} Portfolio
+              <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
             </Link>
           ) : (
             <p className="mt-2 text-sm text-white/60">{subtitle}</p>
           )
-        ) : null}{" "}
+        ) : null}
         <div className="leading-none font-bold text-white sm:text-3xl">
           <Timer minutes={minutes} seconds={seconds} />
         </div>
+        {showGuide ? (
+          <button
+            type="button"
+            onClick={onGuide}
+            className="mt-4 w-fit rounded-full border border-white/20 bg-white/15 px-4 py-1.5 text-center text-sm font-semibold text-white backdrop-blur-xl"
+          >
+            Menu Guide
+          </button>
+        ) : null}
       </div>
     </div>
   );
