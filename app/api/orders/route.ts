@@ -1,3 +1,4 @@
+import { marketPrice } from "@/lib/market-price";
 import { notifyNewOrder } from "@/lib/notify-new-order";
 import prismadb from "@/lib/prismadb";
 import { auth } from "@clerk/nextjs/server";
@@ -16,6 +17,11 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid input" }, { status: 400 });
     }
 
+    const mark = await marketPrice(product);
+    if (typeof mark !== "number") {
+      return NextResponse.json({ error: "No live price" }, { status: 503 });
+    }
+
     const placement = await prismadb.placement.findFirst({
       where: { token, active: true },
     });
@@ -30,7 +36,7 @@ export async function POST(req: Request) {
         ticketId: typeof ticketId === "string" ? ticketId : null,
         product,
         type: type ?? "Unknown",
-        price,
+        price: mark,
         qty: Number(qty) || 1,
         status: "pending",
       },
@@ -38,7 +44,7 @@ export async function POST(req: Request) {
     });
 
     void notifyNewOrder(
-      `🆕 ${placement.label}\n${product} · ${Number(price).toFixed(2)} RON`,
+      `🆕 ${placement.label}\n${product} · ${Number(mark).toFixed(2)} RON`,
     );
 
     return NextResponse.json({ order }, { status: 201 });
