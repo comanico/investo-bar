@@ -185,13 +185,10 @@ export function HeatmenuApp({ placement }: Props = {}) {
     window.addEventListener("offline", onOffline);
     window.addEventListener("online", onOnline);
     document.addEventListener("visibilitychange", onVisible);
-    void checkStale();
-    const poll = setInterval(() => void checkStale(), 30_000);
     return () => {
       window.removeEventListener("offline", onOffline);
       window.removeEventListener("online", onOnline);
       document.removeEventListener("visibilitychange", onVisible);
-      clearInterval(poll);
     };
   }, [showBuy, checkStale]);
 
